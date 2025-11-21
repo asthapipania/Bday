@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #FCE4EC; /* pink background same */
+    font-family: Arial, sans-serif;
+    color: #D81B60;
+}
+
+/* Popup Virus Box */
+.popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #F8BBD0; /* same cute pink */
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 400px;
+    animation: fadeIn 1s ease-out;
+    box-shadow: 0 0 20px #F06292;
+}
+
+/* Buttons */
+.buttons button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    background: #F06292;
+    color: white;
+    font-weight: bold;
+}
+
+.buttons button:hover {
+    background: #EC407A;
+}
+
+/* Worms styling */
+#wormsContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.worm {
+    position: absolute;
+    font-size: 35px;
+}
+
+/* Heart emojis falling */
+.heart {
+    position: absolute;
+    font-size: 45px;
+    animation: fall 3s linear infinite;
+    color: #FF80AB;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); opacity: 1; }
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Special pink page */
+.special {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #F8BBD0;
+    top: 0;
+    left: 0;
+    text-align: center;
+    padding-top: 100px;
+    animation: fadeIn 1s ease-out;
+}
+
+.special-img {
+    width: 300px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Floating unicorns */
+.unicorn {
+    position: absolute;
+    font-size: 60px;
+    animation: floatUnicorn 6s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+@keyframes floatUnicorn {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-80px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(-10deg); }
+}
+
+/* Glitter explosions */
+.glitter {
+    position: absolute;
+    font-size: 25px;
+    animation: glitterPop 1s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes glitterPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0; }
+}
+
+/* Pink star bursts */
+.star {
+    position: absolute;
+    font-size: 40px;
+    animation: starFloat 3s linear forwards;
+}
+
+@keyframes starFloat {
+    from { transform: translateY(0) rotate(0); opacity: 1; }
+    to { transform: translateY(-200px) rotate(120deg); opacity: 0; }
+}
+.heart, .glitter, .star, .unicorn, .rainbow {
+    animation: floaty 4s linear infinite;
+    user-select: none;
+}
+
+@keyframes floaty {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-150px) rotate(25deg); opacity: 0; }
+}
+#divaMessage {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: #FF80AB;
+    padding: 20px 35px;
+    border-radius: 20px;
+    font-size: 28px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 25px #FF4081;
+    opacity: 0;
+    transform-origin: bottom right;
+    transform: scale(0);
+    z-index: 999999;
+    animation: divaGrow 7s ease-in-out forwards;
+    display: none;
+}
+
+@keyframes divaGrow {
+    0% { transform: scale(0.1); opacity: 0; }
+    20% { opacity: 1; transform: scale(0.5); }
+    60% { transform: scale(3); }
+    100% { transform: scale(50); opacity: 1; }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Champa Kali Virus Alert</title>
+    <link rel="stylesheet" href="prank.css">
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="oh-good-girl-303225.mp3" autoplay loop playsinline muted></audio>
+
+    <!-- Force Unmute IMMEDIATELY -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const bg = document.getElementById("bgMusic");
+
+            // Try autoplay
+            bg.play().then(() => {
+                bg.muted = false;   // unmute instantly
+            }).catch(() => {
+                // fallback: simulate auto-gesture
+                window.dispatchEvent(new PointerEvent("pointerdown"));
+            });
+        });
+
+        // SECOND FORCE to start music if first fails
+        window.addEventListener("pointerdown", () => {
+            const bg = document.getElementById("bgMusic");
+            bg.muted = false;
+            bg.play().catch(()=>{});
+        }, { once: true });
+    </script>
+
+    <!-- Virus Popup -->
+    <div id="popup" class="popup">
+        <h2>⚠️ ALERT: Champa Kali Cuteness Virus Detected!</h2>
+        <p>Your screen is infected with cute green worms 😳🐛💚</p>
+
+        <div class="buttons">
+            <button id="ignoreBtn">Ignore — I am NOT Champa Kali</button>
+            <button id="acceptBtn">I AM Champa Kali</button>
+        </div>
+    </div>
+
+    <!-- Worms -->
+    <div id="wormsContainer"></div>
+
+    <!-- Emoji Storm -->
+    <div id="emojiStorm"></div>
+
+    <!-- Special Screen -->
+    <div id="specialScreen" class="special hidden">
+        <h1>💗 Champa Kali Confirmed 💗</h1>
+        <p>You are officially the cutest human alive 😤💖</p>
+        <img src="fun.jpg" class="special-img">
+    </div>
+
+    <!-- DIVA EXPLOSION MESSAGE -->
+    <div id="divaMessage">GOOO DIVAAA!! 💖🔥</div>
+
+    <script src="prank.js"></script>
+</body>
+</html>

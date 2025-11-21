@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Happy Birthday — Champa Kali</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">🎀 Click the Gift Champa Kali 🎀</h1>
+
+    <!-- Clickable gift -->
+    <div id="gift" class="gift" aria-label="Click gift">🎁</div>
+
+    <!-- Message (appears on click) -->
+    <div id="message" class="message hidden">🌸 Happy Birthday Cheeku! 🌸</div>
+  </div>
+
+  <!-- screen layers -->
+  <div id="ribbons" class="layer"></div>
+  <div id="balloons" class="layer"></div>
+  <div id="bows" class="layer"></div>
+  <div id="hearts" class="layer"></div>
+
+  <!-- flash overlay for firecracker effect -->
+  <div id="flash" class="flash hidden"></div>
+
+  <!-- fireworks canvas -->
+  <canvas id="fwCanvas" class="fw-canvas"></canvas>
+
+  <!-- Meme -->
+<img id="meme" src="BBY_GURL.jpg" class="meme hidden explosion-ready" />
+
+
+  <!-- Birthday audio -->
+  <audio id="bgm" src="barbiche-remixed-175940.mp3" autoplay loop></audio>
+
+  <script src="script.js"></script>
+
+  <!-- Force redirect after meme appears -->
+  <script>
+    function triggerRedirect() {
+      setTimeout(() => {
+        window.location.href = "prank.html";
+      }, 3000); // redirect after 3 seconds
+    }
+
+    // When meme is shown
+    document.addEventListener("memeShown", triggerRedirect);
+  </script>
+</body>
+</html>

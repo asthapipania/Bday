@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Chits Surprise 💌</title>
+<audio id="bgm" src="sad-sad-piano-music-311697.mp3" autoplay loop></audio>
+
+<style>
+body{
+  margin:0;
+  background:#ffd6ea;
+  font-family:"Comic Sans MS","Segoe UI", Arial, sans-serif;
+  overflow:hidden;
+}
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:40px;
+  height:100vh;
+}
+.envelope{
+  width:170px;
+  height:120px;
+  background:#ff9acb;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 12px 26px rgba(0,0,0,0.18);
+  transition:transform .2s;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:38px;
+}
+.envelope.opened{
+  background:#ffffff;
+  border:3px solid #ff7ec9;
+}
+.message{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:26px 32px;
+  font-size:22px;
+  border-radius:16px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.22);
+  text-align:center;
+  z-index:50;
+  width:60%;
+  color:#b10066;
+}
+.message.show{
+  display:block;
+  animation:fade .3s ease;
+}
+@keyframes fade{
+  from{ opacity:0; transform:scale(.8) translate(-50%,-50%); }
+  to{ opacity:1; transform:scale(1) translate(-50%,-50%); }
+}
+
+/* GRAVITY EMOJI AREA */
+.emoji-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:200;
+  overflow:hidden;
+}
+.fall-emoji{
+  position:fixed;
+  top:-40px;
+  font-size:36px;
+  will-change: transform;
+  text-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+</style>
+</head>
+<body>
+
+<div class="emoji-layer" id="emojiLayer"></div>
+
+<div class="container">
+  <div class="envelope" data-emoji="💌" data-msg="Thank you for existing — the world is softer with you in it.">💌</div>
+  <div class="envelope" data-emoji="❤️" data-msg="You have no idea how much light you carry inside you.">❤️</div>
+  <div class="envelope" data-emoji="🎀" data-msg="The world is kinder because you’re here.">🎀</div>
+  <div class="envelope" data-emoji="✨" data-msg="So will you be my champa kali?">✨</div>
+  <div class="envelope" data-emoji="💖" data-msg="Please be soft on yourslef cheeku">💖</div>
+</div>
+
+<div id="msgBox" class="message"></div>
+
+<script>
+const envelopes = document.querySelectorAll('.envelope');
+const msgBox = document.getElementById('msgBox');
+const emojiLayer = document.getElementById('emojiLayer');
+
+let gravityParticles = [];
+let gravityTicker = null;
+
+/* gravity fall function */
+function spawnGravityEmoji(symbol){
+  const el = document.createElement('div');
+  el.className = 'fall-emoji';
+  el.innerText = symbol;
+
+  const x = Math.random() * (window.innerWidth - 40);
+  el.style.left = x + 'px';
+  el.style.top = '-40px';
+
+  const particle = {
+    el,
+    x,
+    y: -40,
+    vx: (Math.random()-0.5)*1.8,
+    vy: 0,
+    size: 28 + Math.random()*36,
+    bounce: 0.6 + Math.random()*0.25
+  };
+
+  el.style.fontSize = particle.size + 'px';
+  emojiLayer.appendChild(el);
+  gravityParticles.push(particle);
+}
+
+/* physics loop */
+function physicsLoop(){
+  const g = 0.45;
+  for(let i = gravityParticles.length-1; i>=0; i--){
+    const p = gravityParticles[i];
+    p.vy += g;
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if(p.y + p.size > window.innerHeight - 8){
+      p.y = window.innerHeight - p.size - 8;
+      p.vy = -p.vy * p.bounce;
+      p.vx *= 0.85;
+      if(Math.abs(p.vy) < 1) p.vy = 0;
+    }
+
+    p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+
+    if(p.x < -200 || p.x > window.innerWidth+200){
+      if(p.el.parentNode) p.el.parentNode.removeChild(p.el);
+      gravityParticles.splice(i,1);
+    }
+  }
+  gravityTicker = requestAnimationFrame(physicsLoop);
+}
+gravityTicker = requestAnimationFrame(physicsLoop);
+
+
+/* Envelope Click */
+envelopes.forEach(env => {
+  env.addEventListener("click", ()=>{
+    if(env.classList.contains("opened")) return;
+
+    const emoji = env.getAttribute("data-emoji");
+    const msg = env.getAttribute("data-msg") || "Write your message 💕";
+
+    env.classList.add("opened");
+
+    msgBox.innerText = msg;
+    msgBox.classList.add("show");
+
+    // gravity spam
+    for(let i=0;i<80;i++){
+      setTimeout(()=>spawnGravityEmoji(emoji), i*50);
+    }
+
+    setTimeout(()=>msgBox.classList.remove("show"),3000);
+  });
+});
+</script>
+
+</body>
+</html>

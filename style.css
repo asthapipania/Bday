@@ -1,0 +1,172 @@
+:root {
+  --bg: #fff0f6;
+  --text: #40002b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:"Comic Sans MS","Segoe UI",Arial,sans-serif;
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* wrapper and title */
+.wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  height:40vh;
+  padding-top:34px;
+}
+.title{font-size:32px;margin:0 0 10px 0}
+
+/* gift */
+.gift{
+  font-size:90px;
+  width:140px;
+  height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  border-radius:12px;
+  transition:transform .3s ease;
+  user-select:none;
+}
+.gift:hover{transform:translateY(-6px) scale(1.04)}
+
+/* message hidden before click */
+.message{margin-top:16px;font-size:26px;color:#ff197a;font-weight:700}
+.hidden{display:none}
+
+/* layers */
+.layer{
+  position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:10;
+}
+
+/* ribbons */
+.ribbon{
+  position:absolute;
+  top:-60px;
+  width:10px;
+  height:40px;
+  border-radius:4px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  animation-name:ribbonFall;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes ribbonFall {
+  0%{ transform: translateY(-60px) rotate(0deg) }
+  100%{ transform: translateY(110vh) rotate(360deg) }
+}
+
+/* balloons */
+.balloon{
+  position:absolute;
+  bottom:-140px;
+  font-size:48px;
+  animation-name:balloonRise;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes balloonRise {
+  0%{ transform: translateY(0) }
+  100%{ transform: translateY(-120vh) }
+}
+
+/* falling bows/hearts */
+.falling{
+  position:absolute;
+  top:-40px;
+  font-size:34px;
+  animation-name:fallDown;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+}
+@keyframes fallDown {
+  0%{ transform: translateY(-20px) }
+  100%{ transform: translateY(110vh) }
+}
+
+/* flash overlay */
+.flash{
+  position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(circle at 50% 30%, rgba(255,255,220,0.55), rgba(255,180,150,0.12) 30%, transparent 60%);opacity:0;transition:opacity 120ms ease;
+}
+
+/* fireworks canvas */
+.fw-canvas{
+  position:fixed;left:0;top:0;width:100%;height:100%;z-index:35;pointer-events:none;display:block;
+}
+
+/* meme image styles - centered both during pop and final */
+.meme{
+  position:fixed;z-index:60;
+  width:44vw; max-width:520px;
+  left:50%; transform:translateX(-50%) translateY(18vh) scale(0.96);
+  border-radius:14px;border:6px solid gold;box-shadow:0 10px 36px rgba(0,0,0,0.2);
+  opacity:0;transition:transform 600ms ease,opacity 350ms ease;
+}
+/* quick pop + shake */
+.meme.pop{opacity:1;transform:translateX(-50%) translateY(16vh) scale(1.02);animation:memeShake 700ms ease-in-out 3}
+@keyframes memeShake{
+  0%{transform:translateX(-50%) translateY(16vh) rotate(0)}
+  25%{transform:translateX(-50%) translateY(16vh) rotate(-3deg)}
+  50%{transform:translateX(-50%) translateY(16vh) rotate(3deg)}
+  75%{transform:translateX(-50%) translateY(16vh) rotate(-2deg)}
+  100%{transform:translateX(-50%) translateY(16vh) rotate(0)}
+}
+/* final centered enlarged meme (keeps centered and fits viewport nicely) */
+.meme.final{
+  left:50%; top:50%;
+  transform:translate(-50%,-50%) scale(1);
+  width: min(90vw, 90vh);
+  max-width:900px; opacity:1;
+  border-width:10px; border-radius:18px;
+  box-shadow:0 18px 60px rgba(0,0,0,0.3), 0 0 50px rgba(255,200,0,0.35);
+  z-index:50;
+}
+
+/* small helper */
+.fadeOut{transition:opacity 400ms ease;opacity:0!important}
+
+/* responsive tweaks */
+@media (max-width:520px){
+  .title{font-size:20px}
+  .gift{font-size:72px;width:120px;height:120px}
+  .meme{width:78vw}
+  .meme.final{width:86vw;max-width:640px}
+}
+
+.explosion-ready {
+  transition: all 0.4s ease-out;
+}
+
+.meme.explode {
+  animation: explodeAnim 1.2s forwards ease-out;
+}
+
+@keyframes explodeAnim {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(4) rotate(20deg);
+    opacity: 0.8;
+    filter: brightness(2);
+  }
+  80% {
+    transform: scale(7) rotate(-20deg);
+    opacity: 0.4;
+    filter: blur(3px) brightness(3);
+  }
+  100% {
+    transform: scale(12) rotate(360deg);
+    opacity: 0;
+    filter: blur(10px) brightness(5);
+  }
+}
